@@ -1,0 +1,2 @@
+﻿ticker,bar_et,scan_key,mode,setup_tags,pass_score,close,pre_clv,post_clv,mf_z,vol_spike,rvol_slot,session_rvol,vwap,dist_vwap_pct,atr_expand,rs_qqq_20,rs_open_qqq,rs_sec_20,wick_ratio,body_ratio,daily_uptrend,daily_ema_stack,intra_uptrend,above_vwap,breakout,orb_break,vwap_reclaim,pmh_break,first_pullback,squeeze_release,sector
+ALIZY,2026-06-16 13:00,ALIZY|2026-06-16 13:00,SQUEEZE_POP,NR7,17.764,46.34,0.9116,0.1,-5.537,22.11,29.167,5.58,46.3185,0.05,1.711,0.0197,0.0176,0,0.65,0.15,True,True,True,True,False,False,False,False,False,False,UNKNOWN

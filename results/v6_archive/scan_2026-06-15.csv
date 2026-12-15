@@ -1,0 +1,2 @@
+﻿ticker,bar_et,scan_key,mode,setup_tags,pass_score,close,pre_clv,post_clv,mf_z,vol_spike,rvol_slot,session_rvol,vwap,dist_vwap_pct,atr_expand,rs_qqq_20,rs_open_qqq,rs_sec_20,wick_ratio,body_ratio,daily_uptrend,daily_ema_stack,intra_uptrend,above_vwap,breakout,orb_break,vwap_reclaim,pmh_break,first_pullback,squeeze_release,sector
+IBKR,2026-06-15 13:00,IBKR|2026-06-15 13:00,BOTH,1stPB,9.75,93.88,-0.2978,0.8421,0.93,0.763,0.88,0.602,93.5585,0.34,0.84,-0.0163,-0.0143,0,0.113,0.434,True,True,True,True,False,False,False,False,True,False,UNKNOWN

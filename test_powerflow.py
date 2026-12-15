@@ -1,0 +1,88 @@
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import pandas as pd
+import market as m
+import powerflow_scanner_v7 as p
+
+
+class PowerFlowTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = m.schedule("2025-11-28 14:00-05:00")
+        cls.grid = m.grid(cls.plan)
+        cls.raw = pd.DataFrame(dict(Open=100.,High=101.,Low=99.,Close=101.,Volume=100000.),index=cls.grid)
+
+    def test_early_close_and_missing(self):
+        self.assertEqual(len(m.expected(self.plan.iloc[-1])),14)
+        self.assertEqual(len(m.expected(self.plan.iloc[-2])),26)
+        self.assertEqual(m.regular(self.raw,self.grid,self.plan).index[-1].strftime("%H:%M"),"12:30")
+        with self.assertRaises(ValueError):
+            m.regular(self.raw.iloc[:-1],self.grid,self.plan)
+        self.assertEqual(m.schedule("2025-11-28 13:15-05:00").index[-1],pd.Timestamp("2025-11-26"))
+
+    def test_same_returns(self):
+        x=m.regular(self.raw,self.grid,self.plan)
+        f=p.add_intraday_features(x,self.raw,x,x,x,p.SignalConfig())
+        for col in ["RS_OPEN_QQQ","RS_OPEN_SPY","RS_OPEN_SEC"]:
+            self.assertTrue(f[col].eq(0).all())
+
+    def test_exact_dates(self):
+        idx=self.plan.index[-51:]
+        hist=pd.DataFrame([dict(session_date=str(idx[0].date()),ticker="T",ret_1d_pct=10)]).reindex(columns=p.HISTORY_COLS)
+        daily=pd.DataFrame(dict(Close=range(100,151)),index=idx).drop(idx[5])
+        out=p.update_history_returns(hist,{"T":daily},self.plan).iloc[0]
+        self.assertEqual(out.ret_1d_pct,1)
+        self.assertTrue(pd.isna(out.ret_5d_pct))
+        self.assertEqual(out.ret_50d_pct,50)
+
+    def test_pipeline(self):
+        raw=self.raw.copy()
+        raw.iloc[:]=[100.,100.2,99.8,100.,100000.]
+        raw.iloc[-12:-10]=[100.,102.,99.9,102.,500000.]
+        daily=pd.DataFrame(dict(Close=range(3,103),High=range(4,104)),index=self.plan.index[-100:])
+        def fetch(symbols,intra,plan):
+            return {s:raw if intra else daily for s in symbols},1
+        with tempfile.TemporaryDirectory() as tmp, patch.object(m,"schedule",return_value=self.plan), patch.object(m,"download",side_effect=fetch), patch.object(p.smtplib,"SMTP_SSL") as smtp, patch.dict(os.environ,dict(DRY_RUN="true",FORCE_RUN="true",GMAIL_USER="test@example.org",GMAIL_APP_PASSWORD="test")):
+            old=os.getcwd()
+            try:
+                os.chdir(tmp)
+                Path("tickers.txt").write_text("TEST")
+                smtp.return_value.__enter__.return_value.sendmail.return_value={}
+                p.main()
+                self.assertFalse(Path("results").exists())
+                self.assertFalse(p.STATE_FILE.exists())
+                self.assertTrue(Path("preview/email_preview.html").exists())
+                smtp.assert_not_called()
+                os.environ.update(DRY_RUN="false",FORCE_RUN="false")
+                with patch.object(p,"send_gmail",return_value=False):
+                    with self.assertRaises(RuntimeError):
+                        p.main()
+                self.assertFalse(p.STATE_FILE.exists())
+                self.assertEqual(len(p.load_history()),1)
+                p.main()
+                p.main()
+                smtp.assert_called_once()
+                self.assertEqual(len(p.load_history()),1)
+                self.assertEqual(p.load_state()["last_session_reported"],"2025-11-28")
+            finally:
+                os.chdir(old)
+
+    def test_summary(self):
+        hist=pd.DataFrame([dict(session_date="2025-11-18",ticker="T",mode="BOTH",
+            held=True,ret_1d_pct=1,ret_5d_pct=-3)])
+        summary=p.performance_summary(hist)
+        self.assertEqual(summary.loc["전체","5D 승률%"],0)
+        self.assertIn("종가유지 · BOTH",p._perf_table(summary))
+
+    def test_insufficient_data(self):
+        empty=pd.DataFrame(columns=p.HISTORY_COLS)
+        with patch.object(p,"scan",return_value=(empty,{},2,{"T":"missing"})), patch.object(
+                p,"load_tickers",return_value=(["T"],{})),patch.object(p,"send_gmail") as send, patch.object(
+                p,"save_results") as save, patch.dict(os.environ,dict(FORCE_RUN="true")):
+            with self.assertRaisesRegex(RuntimeError,"70%"):
+                p.main()
+            send.assert_not_called()
+            save.assert_not_called()
