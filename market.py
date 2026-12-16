@@ -41,7 +41,7 @@ def download(symbols, intraday, plan):
             try:
                 data = yf.download(names, period="1mo" if intraday else "1y",
                     interval="15m" if intraday else "1d", prepost=intraday,
-                    auto_adjust=False, actions=False, progress=False, threads=4,
+                    auto_adjust=False, actions=False, progress=False, threads=False,
                     ignore_tz=not intraday, group_by="ticker", multi_level_index=True,
                     timeout=15)
                 if data is None or data.empty:
