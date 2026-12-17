@@ -1,7 +1,7 @@
 ﻿session_date,ticker,held,mode,setup_tags,pass_score,day_close,ret_1d_pct,ret_5d_pct,ret_10d_pct,ret_20d_pct,ret_40d_pct,ret_50d_pct
-2026-12-16,CTRI,True,BOTH,"ORB, HH",22.008,23.92,,,,,,
+2026-12-16,CTRI,True,BOTH,"ORB, HH",22.02,23.92,,,,,,
 2026-12-16,RELY,True,CONTINUATION,"PMH, HH, BOX, NR7",17.253,24.94,,,,,,
 2026-12-16,RLAY,True,STRONG_CONT,1stPB,15.328,23.56,,,,,,
-2026-12-16,BILL,True,CONTINUATION,"ORB, HH, BOX, NR7",15.272,61.9,,,,,,
-2026-12-16,APP,True,CONTINUATION,"BOX, SQ",13.713,448.21,,,,,,
+2026-12-16,BILL,True,CONTINUATION,"ORB, HH, BOX, NR7",14.965,61.9,,,,,,
+2026-12-16,APP,True,CONTINUATION,"BOX, SQ",13.714,448.21,,,,,,
 2026-12-16,AMTM,False,STRONG_REV,PMH,10.393,24.22,,,,,,

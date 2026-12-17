@@ -1,8 +1,8 @@
 ===== PowerFlow v7 (Daily Close)  session 2026-12-16 =====
 ticker  held         mode        setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
-  CTRI  True         BOTH           ORB, HH      22.008    11:00      23.92         7.94               3.55 2.470 UNKNOWN
+  CTRI  True         BOTH           ORB, HH      22.020    11:00      23.92         7.94               3.55 2.470 UNKNOWN
   RELY  True CONTINUATION PMH, HH, BOX, NR7      17.253    15:30      24.94         5.14               2.31 2.815 UNKNOWN
   RLAY  True  STRONG_CONT             1stPB      15.328    15:00      23.56         3.29               2.19 1.330 UNKNOWN
-  BILL  True CONTINUATION ORB, HH, BOX, NR7      15.272    15:30      61.90         0.31               0.11 2.603 UNKNOWN
-   APP  True CONTINUATION           BOX, SQ      13.713    15:30     448.21         3.62               1.05 2.006 UNKNOWN
+  BILL  True CONTINUATION ORB, HH, BOX, NR7      14.965    15:30      61.90         0.31               0.11 2.603 UNKNOWN
+   APP  True CONTINUATION           BOX, SQ      13.714    15:30     448.21         3.62               1.05 2.009 UNKNOWN
   AMTM False   STRONG_REV               PMH      10.393    12:00      24.22        -1.14              -0.38 1.146 UNKNOWN
