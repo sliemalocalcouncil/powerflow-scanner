@@ -86,3 +86,49 @@ class PowerFlowTest(unittest.TestCase):
                 p.main()
             send.assert_not_called()
             save.assert_not_called()
+
+    def test_daily_close_metadata(self):
+        session = self.plan.index[-1]
+        close = self.plan.market_close.iloc[-1]
+        data = self.raw.iloc[:2].copy()
+        data.index = self.plan.index[-2:].tz_localize(m.TZ)
+        data.loc[data.index[-1], "Close"] = float("nan")
+        meta = dict(symbol="T", regularMarketPrice=100.5,
+                    regularMarketTime=close + pd.Timedelta(seconds=2))
+        with patch.object(m.yf, "Ticker") as factory:
+            ticker = factory.return_value
+            ticker.history.return_value = data
+            ticker.history_metadata = meta
+            df = m.daily_history("T", self.plan)
+            self.assertEqual(df.at[session, "Close"], 100.5)
+            self.assertEqual(df.Close.iloc[0], 101.)
+            for override in [dict(symbol="X"), dict(regularMarketPrice=110.),
+                             dict(regularMarketTime=close - pd.Timedelta(seconds=1)),
+                             dict(regularMarketTime=close + pd.Timedelta(hours=1)),
+                             dict(regularMarketTime=None), dict(regularMarketPrice=None)]:
+                with self.subTest(override=override):
+                    ticker.history_metadata = {**meta, **override}
+                    self.assertNotIn(session, m.daily_history("T", self.plan).index)
+            data.loc[data.index[-1], "Close"] = 100.
+            ticker.history_metadata = meta
+            self.assertEqual(m.daily_history("T", self.plan).at[session, "Close"], 100.)
+
+    @patch.object(m.time, "sleep")
+    @patch.object(m, "daily_history")
+    def test_retry_only_missing_daily(self, history, sleep):
+        data = pd.DataFrame(dict(Close=[100.]), index=self.plan.index[-1:])
+        history.side_effect = [None, data, data]
+        out, calls = m.download(["A", "B"], False, self.plan)
+        self.assertEqual(set(out), {"A", "B"})
+        self.assertEqual(calls, 3)
+        self.assertEqual([c.args[0] for c in history.call_args_list], ["A", "B", "A"])
+
+    @patch.object(m.time, "sleep")
+    @patch.object(m, "intraday_history")
+    def test_cooldown_preserves_successes(self, history, sleep):
+        history.side_effect = [self.raw, m.yf.exceptions.YFRateLimitError(), self.raw]
+        out, calls = m.download(["A", "B"], True, self.plan)
+        self.assertEqual(set(out), {"A", "B"})
+        self.assertEqual(calls, 3)
+        sleep.assert_called_once_with(30)
+        self.assertEqual([c.args[0] for c in history.call_args_list], ["A", "B", "B"])

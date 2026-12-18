@@ -1093,7 +1093,7 @@ def build_email(df: pd.DataFrame, session_date: str, api_calls: int,
 
     body_html = f"""<html><body style="font-family:-apple-system,Segoe UI,Malgun Gothic,sans-serif;color:#111827">
 <h2 style="margin:0 0 4px">PowerFlow v7 · {html.escape(session_date)} 미국장 마감 리포트</h2>
-<p style="margin:0 0 12px;color:#6b7280">시그널 {n}건 · 종가유지 {len(held)}건 · 장중이탈 {len(faded)}건 · 조회 배치 {api_calls}회<br>{html.escape(mode_str)}</p>
+<p style="margin:0 0 12px;color:#6b7280">시그널 {n}건 · 종가유지 {len(held)}건 · 장중이탈 {len(faded)}건 · 조회 요청 {api_calls}회<br>{html.escape(mode_str)}</p>
 
 <h3 style="margin:18px 0 6px">✅ 종가까지 유지된 시그널</h3>
 <p style="margin:0 0 6px;color:#6b7280;font-size:12px">종가 ≥ 마감 VWAP 이고, 종가가 시그널 봉 종가 대비 -0.5% 이내</p>
@@ -1312,7 +1312,10 @@ def main():
     df,daily,calls,skipped = scan(tickers,sectors,plan,cfg,hist)
     count = len(tickers)-len(skipped)
     note = f"분석 {count}/{len(tickers)} · 제외 {len(skipped)}건 " + ", ".join(skipped)
-    LOGGER.info(note)
+    LOGGER.info("%s %s", date, note)
+    for reason in sorted(set(skipped.values())):
+        excluded = [s for s, why in skipped.items() if why == reason]
+        LOGGER.info("%s (%d): %s", reason, len(excluded), ", ".join(excluded))
     if count < .70*len(tickers):
         raise RuntimeError("유효 데이터 70% 미만. 발송과 운영 저장 중단")
     hist = hist[hist.session_date < date].copy()
