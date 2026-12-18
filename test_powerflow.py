@@ -122,3 +122,13 @@ class PowerFlowTest(unittest.TestCase):
         self.assertEqual(set(out), {"A", "B"})
         self.assertEqual(calls, 3)
         self.assertEqual([c.args[0] for c in history.call_args_list], ["A", "B", "A"])
+
+    @patch.object(m.time, "sleep")
+    @patch.object(m, "intraday_history")
+    def test_cooldown_preserves_successes(self, history, sleep):
+        history.side_effect = [self.raw, m.yf.exceptions.YFRateLimitError(), self.raw]
+        out, calls = m.download(["A", "B"], True, self.plan)
+        self.assertEqual(set(out), {"A", "B"})
+        self.assertEqual(calls, 3)
+        sleep.assert_called_once_with(30)
+        self.assertEqual([c.args[0] for c in history.call_args_list], ["A", "B", "B"])
