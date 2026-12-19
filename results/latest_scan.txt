@@ -1,8 +1,9 @@
-===== PowerFlow v7 (Daily Close)  session 2026-12-16 =====
-ticker  held         mode        setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
-  CTRI  True         BOTH           ORB, HH      22.020    11:00      23.92         7.94               3.55 2.470 UNKNOWN
-  RELY  True CONTINUATION PMH, HH, BOX, NR7      17.253    15:30      24.94         5.14               2.31 2.815 UNKNOWN
-  RLAY  True  STRONG_CONT             1stPB      15.328    15:00      23.56         3.29               2.19 1.330 UNKNOWN
-  BILL  True CONTINUATION ORB, HH, BOX, NR7      14.965    15:30      61.90         0.31               0.11 2.603 UNKNOWN
-   APP  True CONTINUATION           BOX, SQ      13.714    15:30     448.21         3.62               1.05 2.009 UNKNOWN
-  AMTM False   STRONG_REV               PMH      10.393    12:00      24.22        -1.14              -0.38 1.146 UNKNOWN
+===== PowerFlow v7 (Daily Close)  session 2026-12-18 =====
+ticker  held         mode     setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct   mf_z  sector
+  CTRI  True CONTINUATION       ORB, BOX      20.751    11:30     25.010         1.92               0.01  4.168 UNKNOWN
+  RELY  True CONTINUATION   ORB, HH, BOX      20.041    15:30     26.685         4.26               1.35 12.235 UNKNOWN
+   APP  True  STRONG_CONT            ORB      18.717    10:00    491.710         9.25               1.99  1.909 UNKNOWN
+  CACI  True CONTINUATION ORB, VWAP, BOX      18.532    15:30    720.670         3.42               0.32  3.108 UNKNOWN
+  RLAY  True CONTINUATION   PMH, HH, BOX      14.252    14:30     25.010         2.08               0.75  1.831 UNKNOWN
+   VIV False  STRONG_CONT        HH, BOX      20.386    14:30     12.430         0.24              -0.09  8.454 UNKNOWN
+     S False  SQUEEZE_POP             SQ      15.300    09:30     34.010         6.08              -0.56  2.790 UNKNOWN
