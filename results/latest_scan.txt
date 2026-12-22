@@ -1,7 +1,7 @@
 ===== PowerFlow v7 (Daily Close)  session 2026-12-21 =====
 ticker  held         mode        setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
-  JOYY  True         BOTH ORB, HH, BOX, NR7      21.491    10:30      86.32         4.14               0.36 1.360 UNKNOWN
-   ATI  True CONTINUATION     ORB, PMH, BOX      16.917    15:30     216.01         1.88               0.51 4.260 UNKNOWN
-  BILL  True         BOTH ORB, HH, BOX, NR7      15.421    15:30      61.78         0.37               0.23 2.493 UNKNOWN
-  CACI  True  STRONG_CONT               BOX      15.116    15:30     725.56         0.68               0.63 2.589 UNKNOWN
+  JOYY  True         BOTH ORB, HH, BOX, NR7      21.509    10:30      86.32         4.14               0.36 1.360 UNKNOWN
+   ATI  True CONTINUATION     ORB, PMH, BOX      16.920    15:30     216.01         1.88               0.51 4.254 UNKNOWN
+  BILL  True         BOTH ORB, HH, BOX, NR7      15.430    15:30      61.78         0.37               0.23 2.493 UNKNOWN
+  CACI  True  STRONG_CONT               BOX      15.127    15:30     725.56         0.68               0.63 2.589 UNKNOWN
   RELY False  STRONG_CONT             1stPB      13.122    13:00      27.49         3.02               0.33 0.315 UNKNOWN
