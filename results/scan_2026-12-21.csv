@@ -1,0 +1,6 @@
+﻿session_date,ticker,held,mode,setup_tags,pass_score,best_bar,first_bar,n_signal_bars,sig_close,day_close,day_open,day_chg_pct,close_vs_sig_pct,close_vwap,close_vs_vwap_pct,day_clv,mf_z,vol_spike,rvol_slot,session_rvol_close,rs_open_qqq_close,rs_qqq_20,daily_uptrend,daily_20h_pct,sector
+2026-12-21,JOYY,True,BOTH,"ORB, HH, BOX, NR7",21.491,10:30,10:30,1,86.04,86.32,83.46,4.14,0.33,86.0113,0.36,0.742,1.36,2.286,4.421,2.647,0.0374,0.0522,True,-2.03,UNKNOWN
+2026-12-21,ATI,True,CONTINUATION,"ORB, PMH, BOX",16.917,15:30,15:30,1,216.17,216.01,213.83,1.88,-0.07,214.908,0.51,0.734,4.26,2.958,0.359,0.457,0.0138,0.0178,True,-0.53,UNKNOWN
+2026-12-21,BILL,True,BOTH,"ORB, HH, BOX, NR7",15.421,15:30,15:30,1,61.8,61.78,61.73,0.37,-0.03,61.6392,0.23,0.826,2.493,2.894,0.917,0.967,0.004,-0.0015,True,-1.2,UNKNOWN
+2026-12-21,CACI,True,STRONG_CONT,BOX,15.116,15:30,15:30,1,725.99,725.56,726.28,0.68,-0.06,721.0258,0.63,0.512,2.589,2.307,0.745,0.69,0.0025,0.0098,True,-2.81,UNKNOWN
+2026-12-21,RELY,False,STRONG_CONT,1stPB,13.122,13:00,11:30,2,27.74,27.49,27.042,3.02,-0.9,27.4003,0.33,0.537,0.315,1.233,1.585,1.427,0.0196,0.0429,True,-0.13,UNKNOWN
