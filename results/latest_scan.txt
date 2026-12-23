@@ -1,11 +1,11 @@
 ===== PowerFlow v7 (Daily Close)  session 2026-12-22 =====
 ticker  held         mode setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
-  RLAY  True         BOTH  ORB, VWAP      18.606    15:30      25.51         0.55               0.72 4.056 UNKNOWN
+  RLAY  True         BOTH  ORB, VWAP      18.606    15:30      25.51         0.55               0.72 4.055 UNKNOWN
   CPAY  True     REVERSAL  VWAP, PMH      16.119    14:30     464.10         1.19               0.17 1.611 UNKNOWN
    ATI  True CONTINUATION        ORB      15.825    15:30     215.07        -0.44               0.62 4.273 UNKNOWN
    NUE  True  STRONG_CONT    HH, BOX      15.812    15:30     269.43         1.40               0.67 3.525 UNKNOWN
   AVAH  True     REVERSAL      1stPB      14.823    15:30      13.30         0.76               0.22 3.727 UNKNOWN
-  CHRW  True  STRONG_CONT      1stPB      14.787    15:30     145.38         0.85               0.65 1.961 UNKNOWN
+  CHRW  True  STRONG_CONT      1stPB      14.773    15:30     145.38         0.85               0.66 1.941 UNKNOWN
      S  True     REVERSAL  ORB, VWAP      14.517    15:30      34.02        -0.09               0.45 2.670 UNKNOWN
   CTRI  True         BOTH      1stPB      13.542    15:00      25.29        -0.43               0.37 1.858 UNKNOWN
    APP  True         BOTH       VWAP      12.065    15:30     497.60         0.29               0.16 1.567 UNKNOWN
