@@ -1,12 +1,4 @@
-===== PowerFlow v7 (Daily Close)  session 2026-12-23 =====
+===== PowerFlow v7 (Daily Close)  session 2026-12-24 =====
 ticker  held         mode setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
-  ENOV  True         BOTH    HH, BOX      15.960    15:30      29.03         3.20               1.15 4.204 UNKNOWN
-  CHTR  True  STRONG_CONT         HH      15.433    15:30     179.18         1.99               1.15 4.744 UNKNOWN
-  GNRC  True  STRONG_CONT    HH, BOX      15.431    15:30     225.12         1.62               0.97 4.948 UNKNOWN
-  GMED  True         BOTH    HH, BOX      15.284    15:30      80.48         1.67               0.85 8.351 UNKNOWN
-  CHRW  True         BOTH        BOX      13.900    15:30     147.37         1.37               0.76 2.271 UNKNOWN
-  CTRI  True CONTINUATION      1stPB      12.829    15:30      25.57         1.11               0.59 1.633 UNKNOWN
-   AER  True CONTINUATION      1stPB      12.591    15:00     174.98         1.34               0.19 2.338 UNKNOWN
-  BILL  True         BOTH   BOX, NR7      12.084    15:30      61.68         0.03               0.02 2.658 UNKNOWN
-  MYRG  True  SQUEEZE_POP        NR7      11.992    09:30     317.41         2.59               1.17 0.167 UNKNOWN
-   HQY  True CONTINUATION      1stPB      10.460    15:30     102.08         1.21               0.28 0.295 UNKNOWN
+  GNRC  True CONTINUATION        ORB      18.805    10:00     239.55         6.41               0.36 0.531 UNKNOWN
+  CHTR  True CONTINUATION    ORB, HH      15.234    10:30     184.47         2.95               0.62 2.030 UNKNOWN

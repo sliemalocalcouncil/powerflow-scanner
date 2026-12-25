@@ -1,9 +1,9 @@
 {
-  "session_date": "2026-12-23",
-  "run_time_et": "2026-12-23 22:47",
+  "session_date": "2026-12-24",
+  "run_time_et": "2026-12-24 21:41",
   "data_source": "Yahoo Finance",
-  "signal_count": 10,
-  "api_calls_used": 549,
+  "signal_count": 2,
+  "api_calls_used": 547,
   "config": {
     "data": {
       "intraday_timespan": "minute",
