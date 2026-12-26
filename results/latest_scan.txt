@@ -1,4 +1,4 @@
 ===== PowerFlow v7 (Daily Close)  session 2026-12-24 =====
 ticker  held         mode setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
-  GNRC  True CONTINUATION        ORB      18.805    10:00     239.55         6.41               0.36 0.531 UNKNOWN
-  CHTR  True CONTINUATION    ORB, HH      15.234    10:30     184.47         2.95               0.62 2.030 UNKNOWN
+  GNRC  True CONTINUATION        ORB      18.807    10:00     239.55         6.41               0.36 0.536 UNKNOWN
+  CHTR  True CONTINUATION    ORB, HH      15.182    10:30     184.47         2.95               0.62 2.029 UNKNOWN
