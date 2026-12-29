@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'preview 미발송 / send 정상 / resend 강제 재발송'
+        description: 'preview 미리보기 / scan 정상 저장 / rescan 강제 재계산'
         type: choice
-        options: [preview, send, resend]
+        options: [preview, scan, rescan]
         default: preview
 permissions:
   contents: write
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 70
     env:
-      MODE: ${{ inputs.mode || 'send' }}
+      MODE: ${{ inputs.mode || 'scan' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,17 +32,14 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest -v
-      - name: Scan and email
+      - name: Scan and save results
         id: runscan
         env:
           DRY_RUN: ${{ env.MODE == 'preview' }}
-          FORCE_RUN: ${{ env.MODE == 'resend' }}
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          MAIL_TO: ${{ secrets.MAIL_TO }}
+          FORCE_RUN: ${{ env.MODE == 'rescan' }}
         run: python powerflow_scanner_v7.py
-      - name: Persist results even when SMTP fails
-        if: always() && env.MODE != 'preview' && (steps.runscan.outcome == 'success' || steps.runscan.outcome == 'failure')
+      - name: Persist successful scan results
+        if: success() && env.MODE != 'preview' && steps.runscan.outcome == 'success'
         run: |
           if [ -d results ]; then git add -- results/; fi
           if [ -f state.json ]; then git add -- state.json; fi
