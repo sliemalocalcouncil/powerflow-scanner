@@ -1,11 +1,11 @@
 ===== PowerFlow v7 (Daily Close)  session 2026-12-28 =====
 ticker  held         mode        setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
-   NUE  True  STRONG_CONT          BOX, NR7      16.403    15:30     278.66         1.05               0.30 6.635 UNKNOWN
+   NUE  True  STRONG_CONT          BOX, NR7      16.395    15:30     278.66         1.05               0.30 6.635 UNKNOWN
   ROIV  True CONTINUATION          ORB, BOX      16.300    15:30      43.85         0.53               0.53 7.236 UNKNOWN
-   MOD  True         BOTH ORB, PMH, HH, BOX      16.112    15:30     253.75         0.50               0.15 5.432 UNKNOWN
-  CHTR  True         BOTH         ORB, VWAP      14.808    15:30     185.51         0.56               0.24 1.953 UNKNOWN
-  AMTM  True         BOTH         VWAP, NR7      14.367    15:30      24.78        -0.60               0.15 3.657 UNKNOWN
-   ZTO  True CONTINUATION             1stPB      13.775    15:30      21.12        -0.09               0.03 3.625 UNKNOWN
-  GNRC False         BOTH      ORB, HH, BOX      19.029    10:00     242.21         1.11               0.50 1.825 UNKNOWN
-   CAH False  STRONG_CONT             1stPB      11.169    12:30     279.77         0.33              -0.10 0.979 UNKNOWN
-  BILL False  SQUEEZE_POP               NR7       9.850    09:30      61.67        -0.06              -0.09 0.794 UNKNOWN
+   MOD  True         BOTH ORB, PMH, HH, BOX      16.114    15:30     253.75         0.50               0.15 5.494 UNKNOWN
+  CHTR  True         BOTH         ORB, VWAP      14.806    15:30     185.51         0.56               0.24 1.953 UNKNOWN
+  AMTM  True         BOTH         VWAP, NR7      14.362    15:30      24.78        -0.60               0.15 3.657 UNKNOWN
+   ZTO  True CONTINUATION             1stPB      13.777    15:30      21.12        -0.09               0.03 3.625 UNKNOWN
+  GNRC False         BOTH      ORB, HH, BOX      19.027    10:00     242.21         1.11               0.50 1.823 UNKNOWN
+   CAH False  STRONG_CONT             1stPB      11.148    12:30     279.77         0.33              -0.10 0.979 UNKNOWN
+  BILL False  SQUEEZE_POP               NR7       9.615    09:30      61.67        -0.06              -0.09 0.397 UNKNOWN
