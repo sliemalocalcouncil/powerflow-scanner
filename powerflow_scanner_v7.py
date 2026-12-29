@@ -963,7 +963,9 @@ def save_state(state: Dict, session_date: str, n_signals: int, api_calls: int,
         "api_calls": api_calls,
     })
     state["runs"] = runs[-60:]
-    path.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    temp.replace(path)
 
 
 # ═══════════════════════════════════════════════════════════
@@ -1123,38 +1125,106 @@ def build_email(df: pd.DataFrame, session_date: str, api_calls: int,
     return subject, body_html, "\n".join(lines)
 
 
-def send_gmail(subject: str, body_html: str, body_text: str) -> bool:
+@dataclass(frozen=True)
+class MailResult:
+    status: str
+    detail: str = ""
+    attempts: int = 0
+
+    @property
+    def sent(self) -> bool:
+        return self.status == "sent"
+
+
+def send_gmail(subject: str, body_html: str, body_text: str) -> MailResult:
     user = os.getenv("GMAIL_USER", "").strip()
-    pw = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
+    pw = "".join(os.getenv("GMAIL_APP_PASSWORD", "").split())
     to_raw = os.getenv("MAIL_TO", "").strip() or user
-    recipients = [x.strip() for x in to_raw.split(",") if x.strip()]
-    if not user or not pw or not recipients:
-        LOGGER.error("Gmail 환경변수 누락 (GMAIL_USER / GMAIL_APP_PASSWORD / MAIL_TO)")
-        return False
+    recipients = list(dict.fromkeys(x.strip() for x in to_raw.split(",") if x.strip()))
+    missing = [name for name, value in (
+        ("GMAIL_USER", user), ("GMAIL_APP_PASSWORD", pw), ("MAIL_TO", recipients)
+    ) if not value]
+    if missing:
+        return MailResult("missing_configuration", ", ".join(missing))
 
-    msg = MIMEMultipart("alternative")
-    msg["Subject"] = subject
-    msg["From"] = formataddr(("PowerFlow Scanner", user))
-    msg["To"] = ", ".join(recipients)
-    msg.attach(MIMEText(body_text, "plain", "utf-8"))
-    msg.attach(MIMEText(body_html, "html", "utf-8"))
+    try:
+        msg = MIMEMultipart("alternative")
+        msg["Subject"] = subject
+        msg["From"] = formataddr(("PowerFlow Scanner", user))
+        msg["To"] = ", ".join(recipients)
+        msg.attach(MIMEText(body_text, "plain", "utf-8"))
+        msg.attach(MIMEText(body_html, "html", "utf-8"))
+        payload = msg.as_string()
+    except (ValueError, TypeError, UnicodeError):
+        return MailResult("invalid_configuration", "메일 헤더 또는 주소 설정 확인")
 
-    for attempt in range(1, 4):
+    # Only retry when SMTP has not accepted any message, never blindly retry
+    # after a lost response during DATA. TLS is mandatory on both ports.
+    context = ssl.create_default_context()
+    for attempt, port in enumerate((465, 587, 465), 1):
+        client = None
+        sending = False
         try:
-            with smtplib.SMTP_SSL("smtp.gmail.com", 465,
-                                  context=ssl.create_default_context(), timeout=30) as s:
-                s.login(user, pw)
-                if s.sendmail(user, recipients, msg.as_string()):
-                    return False
-            LOGGER.info("메일 발송 성공")
-            return True
+            if port == 465:
+                client = smtplib.SMTP_SSL("smtp.gmail.com", port, context=context, timeout=30)
+            else:
+                client = smtplib.SMTP("smtp.gmail.com", port, timeout=30)
+                client.ehlo()
+                client.starttls(context=context)
+                client.ehlo()
+            client.login(user, pw)
+            sending = True
+            refused = client.sendmail(user, recipients, payload)
+            if refused:
+                return MailResult("partial_delivery", "일부 수신자 거부; 강제 재발송 전 수신 확인", attempt)
+            return MailResult("sent", "SMTP 서버 수락", attempt)
         except smtplib.SMTPAuthenticationError as exc:
-            LOGGER.error("Gmail 인증 실패 (앱 비밀번호 확인): %s", exc)
-            return False
-        except Exception as exc:
-            LOGGER.warning("메일 발송 실패 %d/3: %s", attempt, exc)
+            return MailResult("authentication_failed", f"SMTP {exc.smtp_code}; 앱 비밀번호 확인", attempt)
+        except smtplib.SMTPRecipientsRefused:
+            return MailResult("recipient_refused", "모든 수신자 거부; MAIL_TO 확인", attempt)
+        except smtplib.SMTPResponseException as exc:
+            if not 400 <= exc.smtp_code < 500:
+                return MailResult("smtp_rejected", f"SMTP {exc.smtp_code}", attempt)
+            # Explicit temporary rejection means the server did not accept the message.
+            detail = f"SMTP {exc.smtp_code}"
+        except (OSError, smtplib.SMTPException) as exc:
+            if sending:
+                return MailResult("delivery_unknown", "발송 응답 끊김; 중복 방지를 위해 수신 확인 필요", attempt)
+            detail = type(exc).__name__
+        finally:
+            if client is not None:
+                try:
+                    client.quit()
+                except (OSError, smtplib.SMTPException):
+                    # A failed QUIT cannot invalidate a successful DATA response.
+                    try:
+                        client.close()
+                    except OSError:
+                        pass
+        if attempt < 3:
+            LOGGER.warning("메일 연결/임시 거부 %d/3 (%s); 재시도", attempt, detail)
             time.sleep(5 * attempt)
-    return False
+    return MailResult("temporary_failure", detail, 3)
+
+
+def record_mail_result(dest: Path, date: str, result: MailResult) -> None:
+    record = {"session_date": date, **asdict(result)}
+    target = dest / "mail_status.json"
+    temp = target.with_suffix(".tmp")
+    temp.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+    temp.replace(target)
+    summary = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary:
+        with Path(summary).open("a", encoding="utf-8") as f:
+            f.write(f"### PowerFlow {date}\n- 스캔 결과 저장: 완료\n"
+                    f"- 이메일: **{result.status}** — {result.detail}\n"
+                    "- 미발송 리포트: Actions Artifacts의 preview/email_preview.html\n")
+    if result.sent:
+        LOGGER.info("메일 발송 성공")
+    elif result.status != "preview":
+        LOGGER.warning("메일 미완료 [%s]: %s; 스캔 결과는 보존됨", result.status, result.detail)
+        if os.getenv("GITHUB_ACTIONS") == "true":
+            print(f"::warning title=PowerFlow mail::{result.status}: {result.detail}")
 
 
 # ═══════════════════════════════════════════════════════════
@@ -1300,9 +1370,21 @@ def main():
     plan = market.schedule()
     date = str(plan.index[-1].date())
     state = load_state()
-    if not dry and state.get("last_session_reported") == date and not _env_bool("FORCE_RUN"):
-        LOGGER.info("%s 이미 발송됨",date)
-        return
+    force = _env_bool("FORCE_RUN")
+    blocked_delivery = None
+    if not dry and not force:
+        if state.get("last_session_reported") == date:
+            LOGGER.info("%s 이미 발송됨", date)
+            return
+        # Ambiguous/partial delivery cannot safely be retried automatically.
+        status_path = DEFAULT_RESULTS_DIR / "mail_status.json"
+        if status_path.exists():
+            previous = json.loads(status_path.read_text(encoding="utf-8"))
+            if previous.get("session_date") == date and previous.get("status") in {
+                "delivery_unknown", "partial_delivery"
+            }:
+                blocked_delivery = MailResult(previous["status"],
+                    "수신 확인 후 resend 선택 필요", previous.get("attempts", 0))
     cfg = ScannerConfig(scan=ScanConfig(top_n=int(os.getenv("TOP_N","30"))))
     if cfg.scan.top_n < 1:
         raise ValueError("TOP_N must be positive")
@@ -1333,12 +1415,18 @@ def main():
         dest/"excluded.csv",index=False,encoding="utf-8-sig")
     perf.to_csv(dest/"performance_summary.csv",index_label="group",encoding="utf-8-sig")
     hist.to_csv(dest/"signal_history.csv",index=False,encoding="utf-8-sig")
+    # The complete report is downloadable even when SMTP is unavailable.
+    preview = Path("preview")
+    preview.mkdir(parents=True, exist_ok=True)
+    (preview/"email_preview.html").write_text(body, encoding="utf-8")
+    (preview/"email_preview.txt").write_text(subject + "\n\n" + txt, encoding="utf-8")
     if dry:
-        (dest/"email_preview.html").write_text(body,encoding="utf-8")
+        record_mail_result(dest, date, MailResult("preview", "미발송 테스트"))
         return
-    if not send_gmail(subject,body,txt):
-        raise RuntimeError("Gmail 발송 실패. 성과 기록은 보존하고 발송 상태는 갱신하지 않음")
-    save_state(state,date,len(df),calls)
+    result = blocked_delivery or send_gmail(subject, body, txt)
+    if result.sent:
+        save_state(state, date, len(df), calls)
+    record_mail_result(dest, date, result)
 
 
 if __name__ == "__main__":
