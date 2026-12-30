@@ -1,11 +1,8 @@
-===== PowerFlow v7 (Daily Close)  session 2026-12-28 =====
-ticker  held         mode        setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
-   NUE  True  STRONG_CONT          BOX, NR7      16.395    15:30     278.66         1.05               0.30 6.635 UNKNOWN
-  ROIV  True CONTINUATION          ORB, BOX      16.300    15:30      43.85         0.53               0.53 7.236 UNKNOWN
-   MOD  True         BOTH ORB, PMH, HH, BOX      16.114    15:30     253.75         0.50               0.15 5.494 UNKNOWN
-  CHTR  True         BOTH         ORB, VWAP      14.806    15:30     185.51         0.56               0.24 1.953 UNKNOWN
-  AMTM  True         BOTH         VWAP, NR7      14.362    15:30      24.78        -0.60               0.15 3.657 UNKNOWN
-   ZTO  True CONTINUATION             1stPB      13.777    15:30      21.12        -0.09               0.03 3.625 UNKNOWN
-  GNRC False         BOTH      ORB, HH, BOX      19.027    10:00     242.21         1.11               0.50 1.823 UNKNOWN
-   CAH False  STRONG_CONT             1stPB      11.148    12:30     279.77         0.33              -0.10 0.979 UNKNOWN
-  BILL False  SQUEEZE_POP               NR7       9.615    09:30      61.67        -0.06              -0.09 0.397 UNKNOWN
+===== PowerFlow v7 (Daily Close)  session 2026-12-29 =====
+ticker  held        mode   setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
+   NUE  True        BOTH           HH      19.865    12:00     283.85         1.86               0.77 5.499 UNKNOWN
+   GTN  True STRONG_CONT        1stPB      19.532    15:30       8.43         5.64               2.26 7.734 UNKNOWN
+  AVAH  True  STRONG_REV         VWAP      18.029    15:30      13.51         1.58               0.22 1.757 UNKNOWN
+     S  True STRONG_CONT      ORB, HH      17.818    10:30      36.58         5.02               1.59 2.261 UNKNOWN
+   OMC  True STRONG_CONT ORB, PMH, HH      15.033    15:00      91.10         0.55               0.39 2.032 UNKNOWN
+  CACI  True        BOTH          BOX      13.103    15:30     711.37         1.26               0.42 1.834 UNKNOWN
