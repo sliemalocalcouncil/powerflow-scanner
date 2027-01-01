@@ -1,0 +1,5 @@
+﻿session_date,ticker,held,mode,setup_tags,pass_score,best_bar,first_bar,n_signal_bars,sig_close,day_close,day_open,day_chg_pct,close_vs_sig_pct,close_vwap,close_vs_vwap_pct,day_clv,mf_z,vol_spike,rvol_slot,session_rvol_close,rs_open_qqq_close,rs_qqq_20,daily_uptrend,daily_20h_pct,sector
+2026-12-31,HQY,True,STRONG_CONT,"ORB, HH, BOX, SQ",20.059,15:30,15:30,1,103.295,103.35,102.7,0.3,0.05,102.5894,0.74,0.946,5.327,5.096,1.356,1.067,0.0146,0.0192,True,-1.26,UNKNOWN
+2026-12-31,ATRO,True,REVERSAL,NR7,15.359,15:30,15:30,1,71.97,71.93,72.48,-1.55,-0.06,71.541,0.54,0.103,3.951,8.904,1.503,0.689,0.0018,-0.0028,True,-3.79,UNKNOWN
+2026-12-31,APP,True,STRONG_CONT,1stPB,14.105,15:00,15:00,1,495.29,493.24,488.83,-0.38,-0.41,489.5883,0.75,0.669,2.284,1.91,0.935,0.584,0.0174,0.0085,True,-2.85,UNKNOWN
+2026-12-31,CHRW,False,CONTINUATION,BOX,15.901,15:00,15:00,1,151.145,150.23,146.63,3.31,-0.61,150.3126,-0.05,0.13,2.47,1.618,1.187,1.203,0.0335,0.05,True,-2.72,UNKNOWN

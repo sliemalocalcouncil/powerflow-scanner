@@ -1,9 +1,6 @@
-===== PowerFlow v7 (Daily Close)  session 2026-12-30 =====
-ticker  held         mode setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
-  GNRC  True         BOTH  VWAP, NR7      17.040    15:30     238.77        -0.12               0.70 5.858 UNKNOWN
-  GMED  True  STRONG_CONT    ORB, HH      16.658    15:30      79.38         0.80               0.74 7.965 UNKNOWN
-  WOLF  True CONTINUATION      1stPB      16.323    15:30      27.55         6.33               1.67 2.456 UNKNOWN
-  CPAY  True         BOTH       VWAP      15.326    15:30     465.71        -0.69               0.11 6.029 UNKNOWN
-   HQY  True         BOTH    HH, BOX      15.309    15:30     103.04         1.70               0.47 1.917 UNKNOWN
-  BILL  True     REVERSAL   ORB, NR7      14.963    15:30      61.73         0.06               0.02 2.211 UNKNOWN
-     S False  STRONG_CONT        ORB      22.506    10:00      39.41         7.74              -1.44 2.697 UNKNOWN
+===== PowerFlow v7 (Daily Close)  session 2026-12-31 =====
+ticker  held         mode       setup_tags  pass_score best_bar  day_close  day_chg_pct  close_vs_vwap_pct  mf_z  sector
+   HQY  True  STRONG_CONT ORB, HH, BOX, SQ      20.059    15:30     103.35         0.30               0.74 5.327 UNKNOWN
+  ATRO  True     REVERSAL              NR7      15.359    15:30      71.93        -1.55               0.54 3.951 UNKNOWN
+   APP  True  STRONG_CONT            1stPB      14.105    15:00     493.24        -0.38               0.75 2.284 UNKNOWN
+  CHRW False CONTINUATION              BOX      15.901    15:00     150.23         3.31              -0.05 2.470 UNKNOWN
